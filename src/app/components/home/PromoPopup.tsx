@@ -8,9 +8,9 @@ import CampaignRoundedIcon from "@mui/icons-material/CampaignRounded";
 
 /**
  * Path to the banner image.
- * File location: public/img/promo-banner.webp
+ * File location: public/img/promo-banner-2.webp
  */
-const BANNER_IMAGE = "/img/promo-banner-1.webp";
+const BANNER_IMAGE = "/img/promo-banner-2.webp";
 
 export default function PromoPopup() {
   const [open, setOpen] = useState(false);
