@@ -44,6 +44,7 @@ export default function ContactHero() {
 
             <Typography
               variant="h2"
+              component="h1"
               sx={{
                 fontWeight: 800,
                 fontSize: { xs: "2.25rem", md: "3rem" },
@@ -136,7 +137,7 @@ export default function ContactHero() {
           >
             <Image
               src="/img/contact/contact1.webp"
-              alt="Contact us illustration"
+              alt="Envelope and paper plane"
               width={480}
               height={360}
               priority
