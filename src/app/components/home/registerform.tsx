@@ -2,13 +2,17 @@
 
 import { useState, type ChangeEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import * as yup from "yup";
 
 import {
   Alert,
   Box,
   Button,
+  Checkbox,
   Container,
+  FormControlLabel,
+  FormHelperText,
   Grid,
   Stack,
   TextField,
@@ -24,6 +28,19 @@ const isSequential = (value: string) => {
   return ascending.includes(value) || descending.includes(value);
 };
 
+const CONSENT_ERROR =
+  "Please accept the Terms & Conditions and Privacy Policy to continue.";
+
+// Shared style for the Terms / Privacy links inside the checkbox label
+const consentLinkSx = {
+  color: "#16A34A",
+  fontWeight: 600,
+  fontSize: "inherit",
+  lineHeight: "inherit",
+  textDecoration: "underline",
+  "&:hover": { color: "#15803D" },
+} as const;
+
 const schema = yup.object({
   name: yup
     .string()
@@ -34,25 +51,22 @@ const schema = yup.object({
   email: yup
     .string()
     .required("Email address is required")
-    .matches(
-      /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/,
-      "Enter a valid email address"
-    ),
+    .matches(/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/, "Enter a valid email address"),
 
   mobile: yup
-  .string()
-  .required("Mobile number is required")
-  .matches(/^[6-9]\d{9}$/, "Enter a valid 10-digit phone number")
-  .test(
-    "no-repeated-digits",
-    "Mobile number cannot be all the same digit",
-    (value) => !value || !isRepeatedDigits(value)
-  )
-  .test(
-    "no-sequential-digits",
-    "Mobile number cannot be a sequential number",
-    (value) => !value || !isSequential(value)
-  ),
+    .string()
+    .required("Mobile number is required")
+    .matches(/^[6-9]\d{9}$/, "Enter a valid 10-digit phone number")
+    .test(
+      "no-repeated-digits",
+      "Mobile number cannot be all the same digit",
+      (value) => !value || !isRepeatedDigits(value),
+    )
+    .test(
+      "no-sequential-digits",
+      "Mobile number cannot be a sequential number",
+      (value) => !value || !isSequential(value),
+    ),
 });
 
 export default function RegisterSection() {
@@ -73,9 +87,13 @@ export default function RegisterSection() {
   const [website, setWebsite] = useState("");
   const [formStartedAt] = useState(Date.now());
 
+  // Consent checkbox state (checked in the browser only, not sent to the server)
+  const [consent, setConsent] = useState(false);
+  const [consentError, setConsentError] = useState("");
+
   const validateField = async (
     field: keyof typeof values,
-    updatedValues: typeof values
+    updatedValues: typeof values,
   ) => {
     try {
       await schema.validateAt(field, updatedValues);
@@ -87,7 +105,6 @@ export default function RegisterSection() {
     }
   };
 
- 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
 
@@ -99,15 +116,30 @@ export default function RegisterSection() {
     validateField(name as keyof typeof values, updatedValues);
   };
 
+  const handleConsentChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setConsent(e.target.checked);
+    setConsentError(e.target.checked ? "" : CONSENT_ERROR);
+  };
+
   const handleSubmit = async () => {
     try {
       // Reset previous success message
       setSuccess(false);
 
+      // Show the consent error together with any field errors
+      const consentMissing = !consent;
+      setConsentError(consentMissing ? CONSENT_ERROR : "");
+
       // Validate form
       await schema.validate(values, {
         abortEarly: false,
       });
+
+      // Fields are valid, but consent is still required
+      if (consentMissing) {
+        return;
+      }
+
       if (!turnstileToken) {
         alert("Please complete verification.");
         return;
@@ -150,6 +182,10 @@ export default function RegisterSection() {
         email: "",
         mobile: "",
       });
+
+      // Clear the checkbox for the next registration
+      setConsent(false);
+      setConsentError("");
     } catch (err) {
       if (err instanceof yup.ValidationError) {
         const formErrors = {
@@ -240,7 +276,7 @@ export default function RegisterSection() {
 
                 <Image
                   src="/img/home/register.webp"
-                  alt="Register"
+                  alt="Backpack and checklist"
                   width={340}
                   height={340}
                   style={{
@@ -306,6 +342,7 @@ export default function RegisterSection() {
                     }}
                   />
                 </Box>
+
                 {/* Email Address */}
 
                 <Box>
@@ -418,11 +455,72 @@ export default function RegisterSection() {
                 />
 
                 <Turnstile
-                  sitekey={process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY || ""}
+                  sitekey={
+                    process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY || ""
+                  }
                   onVerify={(token) => setTurnstileToken(token)}
                   onExpire={() => setTurnstileToken("")}
                   onError={() => setTurnstileToken("")}
                 />
+
+                {/* Consent checkbox */}
+
+                <Box>
+                  <FormControlLabel
+                    sx={{ alignItems: "flex-start", m: 0 }}
+                    control={
+                      <Checkbox
+                        checked={consent}
+                        onChange={handleConsentChange}
+                        sx={{
+                          p: 0, // removes the default padding that pushed it down
+                          mr: 1.25,
+                          color: consentError ? "#d32f2f" : "#9CA3AF",
+                          "&.Mui-checked": { color: "#16A34A" },
+                        }}
+                      />
+                    }
+                    label={
+                      <Typography
+                        sx={{
+                          color: "#374151",
+                          fontSize: "0.95rem",
+                          lineHeight: "24px", // same height as the checkbox icon
+                        }}
+                      >
+                        I agree to the{" "}
+                        <Typography
+                          component={Link}
+                          href="/terms-and-conditions"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          sx={consentLinkSx}
+                        >
+                          Terms &amp; Conditions
+                        </Typography>{" "}
+                        and{" "}
+                        <Typography
+                          component={Link}
+                          href="/privacy-policy"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          sx={consentLinkSx}
+                        >
+                          Privacy Policy
+                        </Typography>
+                        .
+                      </Typography>
+                    }
+                  />
+
+                  {consentError && (
+                    <FormHelperText error sx={{ ml: 0, mt: 0.5 }}>
+                      {consentError}
+                    </FormHelperText>
+                  )}
+                </Box>
 
                 {/* Register Button */}
 
@@ -455,4 +553,3 @@ export default function RegisterSection() {
     </Box>
   );
 }
-

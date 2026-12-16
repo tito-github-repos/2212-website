@@ -64,7 +64,7 @@ export default function AppDownloadSection() {
             >
               <Image
                 src="/img/home/phone_1.webp"
-                alt="2212 App"
+                alt="DD Mobile App screen"
                 width={520}
                 height={520}
                 unoptimized
@@ -193,7 +193,7 @@ export default function AppDownloadSection() {
                   >
                     <Image
                       src="/img/home/gogle-playstore.webp"
-                      alt="Google Play"
+                      alt="Get it on Google Play"
                       width={180}
                       height={54}
                       style={{
@@ -219,7 +219,7 @@ export default function AppDownloadSection() {
                   >
                     <Image
                       src="/img/home/apple-playstore.webp"
-                      alt="App Store"
+                      alt="Download on the App Store"
                       width={180}
                       height={54}
                       style={{

@@ -39,6 +39,7 @@ type BannerData = {
   illustration: "worksheet" | "webapp";
   mobileIcon: React.ElementType;
   title: string;
+  titleNote?: string; // small text shown beside the title
   tagline: string;
   features: string[];
   price: string;
@@ -56,6 +57,7 @@ const banners: BannerData[] = [
     illustration: "worksheet",
     mobileIcon: DescriptionOutlinedIcon,
     title: "DD Worksheets",
+    titleNote: "(1 Year)",
     tagline: "Do Daily. Drill Daily.",
     features: [
       "Unlimited worksheet downloads for 1 year",
@@ -75,6 +77,7 @@ const banners: BannerData[] = [
     illustration: "worksheet",
     mobileIcon: DescriptionOutlinedIcon,
     title: "DD Worksheets",
+    titleNote: "(Free for subscribers)",
     tagline: "Do Daily. Drill Daily.",
     features: [
       // "Free for 1 year with the DD Web App or the 2212 Book",
@@ -87,7 +90,7 @@ const banners: BannerData[] = [
     price: "Free",
     priceSuffix: "for 1 year",
     priceNote: "* For DD Web App subscribers or DD NoteBook buyers",
-    cta: "Download DD Worksheets",
+    cta: "Get Free DD Worksheets",
   },
   {
     id: "webapp",
@@ -137,7 +140,7 @@ const competition = {
     {
       icon: CalendarMonthOutlinedIcon,
       textBefore:
-        "Every year and Every month,we conduct competitions on all Saturdays in your school premises.",
+        "Every year and Every month, we conduct competitions on all Saturdays in your school premises.",
       linkText: "",
       textAfter: "",
       href: "",
@@ -537,6 +540,19 @@ function ProductBanner({
                 }}
               >
                 {banner.title}
+                {banner.titleNote && (
+                  <Box
+                    component="span"
+                    sx={{
+                      ml: 1,
+                      fontWeight: 600,
+                      fontSize: { xs: "0.8rem", md: "1rem" },
+                      color: "#6B7280",
+                    }}
+                  >
+                    {banner.titleNote}
+                  </Box>
+                )}
               </Typography>
               <Typography
                 sx={{
