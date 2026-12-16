@@ -310,6 +310,33 @@ export default function BookOrderModal({ onClose }: Props) {
     }
   };
 
+  // ---- NEW: price and what the buyer gets, shown at the top of the form ----
+  const summary = (
+    <Stack
+      spacing={0.25}
+      sx={{
+        bgcolor: "#F1FFF5",
+        border: "1px solid #BFE8CC",
+        borderRadius: "12px",
+        p: 1.5,
+      }}
+    >
+      <Typography sx={{ color: "#12953c", fontWeight: 800, fontSize: 22 }}>
+        {BOOK_PRICE}
+        <Typography
+          component="span"
+          sx={{ color: "#6B7280", fontSize: 14, ml: 0.75 }}
+        >
+          / 1 copy
+        </Typography>
+      </Typography>
+      <Typography sx={{ color: "#5B6470", fontSize: 13.5 }}>
+        Delivered to your address. Includes free DD Worksheets downloads for 1
+        year.
+      </Typography>
+    </Stack>
+  );
+
   return (
     <Dialog
       open
@@ -317,9 +344,10 @@ export default function BookOrderModal({ onClose }: Props) {
       fullWidth
       maxWidth="sm"
       scroll="paper"
+      aria-labelledby="book-dialog-title"
       slotProps={{ paper: { sx: { borderRadius: "20px" } } }}
     >
-      <DialogTitle sx={{ fontWeight: 800, pr: 6 }}>
+      <DialogTitle id="book-dialog-title" sx={{ fontWeight: 800, pr: 6 }}>
         {step === "form" ? "Order the DD NoteBook" : "Order confirmed"}
         <IconButton
           aria-label="Close"
@@ -333,6 +361,8 @@ export default function BookOrderModal({ onClose }: Props) {
 
       <DialogContent>
         <Stack spacing={2.5} sx={{ pt: 1 }}>
+          {step === "form" && summary}
+
           {message && (
             <Alert
               severity={message.startsWith("We received") ? "warning" : "error"}
@@ -344,9 +374,8 @@ export default function BookOrderModal({ onClose }: Props) {
           {step === "form" && (
             <>
               <Typography sx={{ color: "#5B6470" }}>
-                Enter your delivery details. One copy of the book will be
-                delivered to this address. Price: {BOOK_PRICE}. Use the email
-                you want for your free worksheet downloads.
+                Enter your delivery details. Use the email you want for your free
+                worksheet downloads.
               </Typography>
 
               <TextField

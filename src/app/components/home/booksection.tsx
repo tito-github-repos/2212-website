@@ -10,12 +10,24 @@ import MenuBookIcon from "@mui/icons-material/MenuBook";
 import BookOrderModal, { BOOK_PRICE } from "./BookOrderModal";
 
 // Set to false when the book is back in stock
-const OUT_OF_STOCK = true;
+const OUT_OF_STOCK = false;
 
 const GREEN = "#19B44A";
 const GREEN_DARK = "#12953c";
 const GREEN_DARKER = "#0e7d32";
 const RED = "#D32F2F";
+
+// Always shown
+const baseFeatures = [
+  "One copy of the book delivered to your address",
+  "Get Free Access to DD Worksheets for 1 Year",
+];
+
+// Shown only when the book is in stock
+const purchaseFeatures = [
+  "Fill in your delivery address and pay online",
+  "Secure online payment",
+];
 
 const bookBanner = {
   title: "Get the DD NoteBook",
@@ -25,12 +37,9 @@ const bookBanner = {
     ? "Currently unavailable. Please check back soon."
     : "For one copy of the book",
   cta: OUT_OF_STOCK ? "Out of Stock" : "Order the Book",
-  features: [
-    "One copy of the book delivered to your address",
-    "Get Free Access to DD Worksheets for 1 Year",
-    "Fill in your delivery address and pay online",
-    "Secure online payment",
-  ],
+  features: OUT_OF_STOCK
+    ? baseFeatures
+    : [...baseFeatures, ...purchaseFeatures],
 };
 
 export default function BookSection() {

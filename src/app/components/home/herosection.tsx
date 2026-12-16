@@ -80,6 +80,7 @@ export default function HeroSection() {
 
               <Typography
                 variant="h2"
+                component="h1"
                 sx={{
                   fontWeight: 800,
                   lineHeight: 1.2,
@@ -155,7 +156,7 @@ export default function HeroSection() {
                   }}
                 >
                   {/* Start Learning */}
-                  Download DD Worksheets
+                  View DD Worksheets
                 </Button>
 
                 <Button
@@ -287,7 +288,7 @@ export default function HeroSection() {
 
               <Image
                 src="/img/home/hero-img.webp"
-                alt="Hero Student"
+                alt="Boy practising mental maths"
                 width={800}
                 height={600}
                 priority

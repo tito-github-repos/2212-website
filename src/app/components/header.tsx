@@ -133,7 +133,7 @@ export default function Header() {
             >
               <Image
                 src="/img/logo.webp"
-                alt="Drill Daily logo"
+                alt="2212 logo"
                 width={36}
                 height={36}
                 priority

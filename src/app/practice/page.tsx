@@ -59,6 +59,13 @@ async function safeSignOut() {
   }
 }
 
+// Shared style for the Terms / Privacy links in the sign-in card
+const legalLinkSx = {
+  color: "#6b7280",
+  textDecoration: "underline",
+  "&:hover": { color: "#16a34a" },
+} as const;
+
 export default function PracticeLoginPage() {
   const router = useRouter();
 
@@ -264,9 +271,27 @@ export default function PracticeLoginPage() {
         </Button> */}
 
         <Typography sx={{ mt: 6, fontSize: 12, color: "#9ca3af" }}>
-          By continuing, you agree to our Terms of Service
+          By continuing, you agree to our{" "}
+          <Typography
+            component={Link}
+            href="/terms-and-conditions"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{ ...legalLinkSx, fontSize: "inherit" }}
+          >
+            Terms of Service
+          </Typography>
           <br />
-          and Privacy Policy
+          and{" "}
+          <Typography
+            component={Link}
+            href="/privacy-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{ ...legalLinkSx, fontSize: "inherit" }}
+          >
+            Privacy Policy
+          </Typography>
         </Typography>
       </Container>
     </Box>

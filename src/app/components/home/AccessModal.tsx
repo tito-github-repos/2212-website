@@ -126,6 +126,13 @@ const outlinedBtnSx = {
   "&:hover": { backgroundColor: "#F1FFF5", borderColor: "#15803D" },
 };
 
+// Shown under the Pay / Renew buttons
+const PolicyNote = () => (
+  <Typography sx={{ color: "#6B7280", fontSize: 12.5, textAlign: "center" }}>
+    By paying, you agree to our Terms &amp; Conditions and Refund Policy.
+  </Typography>
+);
+
 const loadRazorpay = () =>
   new Promise<boolean>((resolve) => {
     if (window.Razorpay) return resolve(true);
@@ -569,15 +576,48 @@ export default function AccessModal({ product, mode = "free", onClose }: Props) 
     </>
   );
 
+  // ---- NEW: item, price and eligibility box, shown on every step ----
+  const eligibility = isWebApp
+    ? "Open to everyone. Register once with your email, then pay."
+    : isPaidWorksheet
+      ? "For Drill Daily coaching aspirants, Class X & XI."
+      : "Free only for DD Web App subscribers or DD NoteBook buyers.";
+
+  const summary = (
+    <Stack
+      spacing={0.25}
+      sx={{
+        bgcolor: "#F1FFF5",
+        border: "1px solid #BFE8CC",
+        borderRadius: "12px",
+        p: 1.5,
+      }}
+    >
+      <Typography sx={{ color: "#12953c", fontWeight: 800, fontSize: 22 }}>
+        {info.price}
+        <Typography
+          component="span"
+          sx={{ color: "#6B7280", fontSize: 14, ml: 0.75 }}
+        >
+          / {info.period}
+        </Typography>
+      </Typography>
+      <Typography sx={{ color: "#5B6470", fontSize: 13.5 }}>
+        {eligibility}
+      </Typography>
+    </Stack>
+  );
+
   return (
     <Dialog
       open
       onClose={loading ? undefined : onClose}
       fullWidth
       maxWidth="xs"
+      aria-labelledby="access-dialog-title"
       slotProps={{ paper: { sx: { borderRadius: "20px" } } }}
     >
-      <DialogTitle sx={{ fontWeight: 800, pr: 6 }}>
+      <DialogTitle id="access-dialog-title" sx={{ fontWeight: 800, pr: 6 }}>
         {info.label}
         <IconButton
           aria-label="Close"
@@ -591,6 +631,8 @@ export default function AccessModal({ product, mode = "free", onClose }: Props) 
 
       <DialogContent>
         <Stack spacing={2.5} sx={{ pt: 1 }}>
+          {step === "email" && summary}
+
           {message && (
             <Alert
               severity={
@@ -645,7 +687,9 @@ export default function AccessModal({ product, mode = "free", onClose }: Props) 
           {step === "register" && (
             <>
               <Typography sx={{ color: "#5B6470" }}>
-                You&apos;re not registered yet. Please register to continue.
+                You&apos;re not registered yet. Registration is free and takes a
+                minute. Enter your details to continue to {info.label} (
+                {info.price}).
               </Typography>
               <TextField
                 fullWidth
@@ -749,6 +793,7 @@ export default function AccessModal({ product, mode = "free", onClose }: Props) 
                     `Proceed to Pay ${info.price}`
                   )}
                 </Button>
+                <PolicyNote />
               </>
             ) : (
               worksheetLocked
@@ -786,6 +831,7 @@ export default function AccessModal({ product, mode = "free", onClose }: Props) 
                     `Renew for ${info.price}`
                   )}
                 </Button>
+                <PolicyNote />
               </>
             ) : (
               worksheetLocked
