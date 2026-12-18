@@ -67,7 +67,7 @@ const banners: BannerData[] = [
     ],
     price: "₹ 11",
     priceSuffix: "/ Year",
-    priceNote: "* For Drill Daily coaching aspirants, Class X & XI",
+    priceNote: "* For Drill Daily coaching aspirants, Class X & XI and TNPSC & SSC aspirants",
     cta: "Buy DD Worksheets",
   },
   {
